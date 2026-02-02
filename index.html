@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>valentine💖</title>
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-family: 'Comic Sans MS', cursive, sans-serif;
+      overflow: hidden;
+      background: linear-gradient(135deg, #ffc1cc, #ffe0e6);
+      position: relative;
+    }
+
+    .box {
+      background: rgba(255, 182, 193, 0.95);
+      padding: 50px 35px;
+      border-radius: 25px;
+      text-align: center;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+      z-index: 2;
+      position: relative;
+    }
+
+    h1 {
+      color: #ff4d6d;
+      margin-bottom: 25px;
+      font-size: 2rem;
+    }
+
+    button {
+      padding: 12px 30px;
+      margin: 10px;
+      font-size: 18px;
+      border: none;
+      border-radius: 15px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+    }
+
+    button:hover {
+      transform: scale(1.2) rotate(-5deg);
+      animation: bounce 0.5s;
+    }
+
+    @keyframes bounce {
+      0%, 100% { transform: scale(1.2) rotate(-5deg); }
+      50% { transform: scale(1.4) rotate(5deg); }
+    }
+
+    .yes {
+      background: #ff4d6d;
+      color: #fff;
+    }
+
+    .no {
+      background: #fff;
+      color: #ff4d6d;
+      border: 2px solid #ff4d6d;
+    }
+
+    .back {
+      background: #fff;
+      color: #ff4d6d;
+      border: 2px solid #ff4d6d;
+    }
+
+    .message {
+      margin-top: 20px;
+      color: #fff;
+      font-size: 16px;
+    }
+
+    /* Floating hearts */
+    .heart {
+      position: absolute;
+      width: 20px;
+      height: 20px;
+      background: #ff4d6d;
+      transform: rotate(45deg);
+      animation: float 6s linear infinite;
+      opacity: 0.8;
+    }
+
+    .heart::before,
+    .heart::after {
+      content: '';
+      position: absolute;
+      width: 20px;
+      height: 20px;
+      background: #ff4d6d;
+      border-radius: 50%;
+    }
+
+    .heart::before { top: -10px; left: 0; }
+    .heart::after { left: 10px; top: 0; }
+
+    @keyframes float {
+      0% { transform: translateY(100vh) scale(0.5) rotate(45deg); opacity: 0.8; }
+      50% { opacity: 1; }
+      100% { transform: translateY(-100vh) scale(1.2) rotate(45deg); opacity: 0; }
+    }
+
+    /* Sparkles */
+    .sparkle {
+      position: absolute;
+      width: 5px;
+      height: 5px;
+      background: #fff;
+      border-radius: 50%;
+      opacity: 0.8;
+      animation: twinkle 2s infinite;
+    }
+
+    @keyframes twinkle {
+      0%, 100% { transform: scale(0.5); opacity: 0.5; }
+      50% { transform: scale(1.5); opacity: 1; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="box" id="container">
+    <h1>Hey love, may I be your valentine?</h1>
+    <button class="yes" id="yesBtn">Yes</button>
+    <button class="no" id="noBtn">No</button>
+    <p class="message" id="message"></p>
+  </div>
+
+  <script>
+    const container = document.getElementById('container');
+    let noClicks = 0;
+
+    function showQuestion() {
+      container.innerHTML = `
+        <h1>Will you be my Valentine? 💖</h1>
+        <button class="yes" id="yesBtn">Yes</button>
+        <button class="no" id="noBtn">No</button>
+        <p class="message" id="message"></p>
+      `;
+      noClicks = 0;
+      attachEvents();
+    }
+
+    function explodeHearts() {
+      for (let i = 0; i < 20; i++) {
+        const heart = document.createElement('div');
+        heart.classList.add('heart');
+        heart.style.left = '50%';
+        heart.style.top = '50%';
+        heart.style.position = 'fixed';
+        const size = 10 + Math.random() * 20;
+        heart.style.width = size + 'px';
+        heart.style.height = size + 'px';
+        heart.style.transition = 'all 1s ease-out';
+        document.body.appendChild(heart);
+
+        setTimeout(() => {
+          heart.style.left = Math.random() * window.innerWidth + 'px';
+          heart.style.top = Math.random() * window.innerHeight + 'px';
+          heart.style.opacity = 0;
+        }, 10);
+
+        setTimeout(() => heart.remove(), 1000);
+      }
+    }
+
+    function attachEvents() {
+      const yesBtn = document.getElementById('yesBtn');
+      const noBtn = document.getElementById('noBtn');
+      const message = document.getElementById('message');
+
+      yesBtn.onclick = () => {
+        container.innerHTML = `
+          <h1>WOOHOOOO 💖</h1>
+          <p>I love you so muchh, thank you for choosing me everyday !!</p>
+          <button class="back" id="backBtn">Back</button>
+        `;
+        explodeHearts();
+        document.getElementById('backBtn').onclick = showQuestion;
+      };
+
+      noBtn.onclick = () => {
+        noClicks++;
+        if (noClicks === 1) {
+          // Transform No button into Yes button
+          noBtn.textContent = "Yes";
+          noBtn.classList.remove("no");
+          noBtn.classList.add("yes");
+          message.textContent = "🤭 I knew you wanted to say Yes!";
+        } else {
+          container.innerHTML = `
+            <h1>ABSOLUTELY YES! 💖</h1>
+            <p> JE T'AIME BEBEEEEE</p>
+            <button class="back" id="backBtn">Back</button>
+          `;
+          explodeHearts();
+          document.getElementById('backBtn').onclick = showQuestion;
+        }
+      };
+    }
+
+    // Floating hearts
+    for (let i = 0; i < 30; i++) {
+      const heart = document.createElement('div');
+      heart.classList.add('heart');
+      heart.style.left = Math.random() * 100 + 'vw';
+      heart.style.animationDuration = 4 + Math.random() * 6 + 's';
+      heart.style.width = 10 + Math.random() * 20 + 'px';
+      heart.style.height = heart.style.width;
+      document.body.appendChild(heart);
+    }
+
+    // Sparkles
+    for (let i = 0; i < 50; i++) {
+      const sparkle = document.createElement('div');
+      sparkle.classList.add('sparkle');
+      sparkle.style.left = Math.random() * 100 + 'vw';
+      sparkle.style.top = Math.random() * 100 + 'vh';
+      sparkle.style.animationDuration = 1 + Math.random() * 2 + 's';
+      document.body.appendChild(sparkle);
+    }
+
+    attachEvents();
+  </script>
+
+</body>
+</html>
